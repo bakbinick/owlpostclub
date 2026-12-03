@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owl Post Club – watch the new series together, spoiler-free</title>
+<meta name="description" content="Unofficial fan community for the new Harry Potter series. Live rooms for every episode, a spoiler lock that only shows what you have watched, houses and a House Cup.">
+<meta property="og:title" content="Owl Post Club – watch together, spoiler-free">
+<meta property="og:description" content="Live episode rooms, a spoiler lock and a House Cup. Unofficial fan community.">
+<meta property="og:image" content="https://bakbinick.github.io/owlpostclub/icons/og.png">
+<meta name="theme-color" content="#14161F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="./">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#E0B04F" stroke-width="2" aria-hidden="true"><path d="M7 9 L11 4 L14 8 L20 8 L23 4 L27 9 V22 C27 27 22 30 17 30 C12 30 7 27 7 22 Z"/><circle cx="13" cy="15" r="3"/><circle cx="21" cy="15" r="3"/><path d="M16 19 L17 22 L18 19 Z" fill="#E0B04F"/></svg>
+    <span>Owl Post Club</span>
+  </a>
+  <nav class="nav">
+    <a href="#rooms">Rooms</a>
+    <a href="#cup">House Cup</a>
+    <a href="rules.html">Rules</a>
+    <a class="btn" id="joinTop" href="sort.html">Join free</a>
+  </nav>
+</header>
+
+<section class="row" style="align-items:center;gap:40px;padding:60px 0 52px">
+  <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+    <span class="pill" style="align-self:flex-start">Unofficial fan community</span>
+    <h1 class="big" style="font-size:54px;line-height:1.06">Watch the new series. Talk about it without spoilers.</h1>
+    <p class="body" style="margin:0;font-size:18px;line-height:1.6;max-width:560px">A live room for every episode, a house to belong to, and a spoiler lock that only shows what you have already watched. For first-time viewers and book readers alike.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:4px" id="cta">
+      <a class="btn" href="sort.html">Get sorted into a house</a>
+      <a class="btn ghost" href="#rooms">Browse rooms</a>
+    </div>
+  </div>
+  <div class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:18px">
+    <div class="muted" style="font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase" id="cdTitle">Premiere · Episodes 1 &amp; 2</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px" id="cd">
+      <div style="background:var(--deep);border-radius:14px;padding:16px 6px;text-align:center"><div style="font-family:var(--serif);font-size:42px;font-weight:700;color:var(--gold)" id="cdD">–</div><div class="muted" style="font-size:13px">days</div></div>
+      <div style="background:var(--deep);border-radius:14px;padding:16px 6px;text-align:center"><div style="font-family:var(--serif);font-size:42px;font-weight:700;color:var(--gold)" id="cdH">–</div><div class="muted" style="font-size:13px">hours</div></div>
+      <div style="background:var(--deep);border-radius:14px;padding:16px 6px;text-align:center"><div style="font-family:var(--serif);font-size:42px;font-weight:700;color:var(--gold)" id="cdM">–</div><div class="muted" style="font-size:13px">minutes</div></div>
+    </div>
+    <div style="font-size:15px;line-height:1.5;color:var(--soft)" id="cdText">Fri, Dec 25 · 08:00 GMT. The premiere room opens one hour before, then a new room every week until the finale.</div>
+  </div>
+</section>
+
+<section class="row" style="padding-bottom:52px">
+  <div class="card" id="cup" style="flex:1 1 340px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+      <h2 style="font-size:26px">House Cup</h2><span class="muted" style="font-size:13px">Season 1</span>
+    </div>
+    <p class="body" style="margin:0;font-size:15px;line-height:1.55">Every message earns a point for your house (up to 20 a day). The cup goes to the leading house after the finale.</p>
+    <div id="cupList"></div>
+    <a href="sort.html" style="font-weight:600;font-size:15px;text-decoration:none" id="cupLink">Take the sorting quiz →</a>
+  </div>
+  <div class="card" id="rooms" style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px">
+    <h2 style="font-size:26px">Rooms</h2>
+    <div id="roomList" style="display:flex;flex-direction:column;gap:10px"><p class="muted">Loading…</p></div>
+  </div>
+</section>
+
+<section class="neko" style="margin-bottom:52px">
+  <div style="width:64px;height:64px;border-radius:16px;background:#E9DFF7;display:flex;align-items:center;justify-content:center;flex:none">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5B3FA0" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z" fill="#5B3FA0"/><path d="M8 21h8"/></svg>
+  </div>
+  <div style="flex:999 1 360px;min-width:0">
+    <h2 style="font-size:24px;margin-bottom:6px">Watching with friends far away?</h2>
+    <p>NekoNext keeps your video in sync and adds a chat next to it. Pause once, it pauses for everyone. Free Chrome extension, from the maker of this site.</p>
+  </div>
+  <a class="btn light nekolink" href="#" target="_blank" rel="noopener">Get NekoNext – free</a>
+</section>
+
+<footer class="foot">
+  <p>Owl Post Club is an unofficial fan community for readers and viewers. It is not affiliated with or endorsed by Warner Bros., HBO or the author. Ages 13+.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">
+    <a href="rules.html">Rules</a><a href="privacy.html">Privacy</a>
+    <span>powered by <b style="color:var(--text)">Bak'bi nick</b></span>
+  </div>
+</footer>
+</div>
+<script src="assets/common.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

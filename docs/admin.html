@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin – Owl Post Club</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>.rep{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.acts{display:flex;flex-wrap:wrap;gap:8px}.acts .btn{min-height:38px;padding:8px 14px;font-size:14px}</style>
+</head>
+<body>
+<div class="wrap" style="padding:30px 20px;max-width:900px">
+<h1 style="font-size:32px;margin-bottom:6px">Yönetici · Şikâyetler</h1>
+<p class="muted" id="stats">Yükleniyor…</p>
+<div id="list"></div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const { API, el } = OPC;
+  // anahtar adres çubuğunda # sonrasında durur, sunucuya veya geçmişe gönderilmez: admin.html#ANAHTAR
+  const key = decodeURIComponent(location.hash.slice(1));
+  const H = { G: 'Gryffindor', S: 'Slytherin', R: 'Ravenclaw', H: 'Hufflepuff' };
+  async function act(body) {
+    const r = await fetch(API + '/admin/act?key=' + encodeURIComponent(key), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) alert('Olmadı: ' + r.status); load();
+  }
+  async function load() {
+    const r = await fetch(API + '/admin/reports?key=' + encodeURIComponent(key));
+    if (r.status === 403) { document.getElementById('stats').textContent = 'Anahtar yanlış. Adres: admin.html#ANAHTAR'; return; }
+    const d = await r.json();
+    document.getElementById('stats').textContent = 'Toplam kullanıcı: ' + d.stats.users + ' · ' + Object.entries(d.stats.byHouse).map(([k, v]) => H[k] + ' ' + v).join(' · ') + ' · Bekleyen şikâyet: ' + d.reports.length;
+    document.getElementById('list').replaceChildren(...(d.reports.length ? d.reports.map((x) => el('div', { class: 'card rep' },
+      el('div', { class: 'muted', style: { fontSize: '13px' } }, new Date(x.at).toLocaleString('tr-TR') + ' · oda: ' + x.room + ' · şikâyet eden: ' + x.by),
+      el('div', {}, el('b', {}, x.msg.n + ': '), x.msg.t),
+      el('div', { class: 'acts' },
+        el('button', { class: 'btn', onclick: () => act({ act: 'delete', room: x.room, msgId: x.msg.id, key: x.key }) }, 'Mesajı sil'),
+        el('button', { class: 'btn ghost', onclick: () => confirm(x.msg.n + ' engellensin mi? Tüm mesajları da silinir.') && act({ act: 'ban', uid: x.msg.uid, key: x.key }) }, 'Kullanıcıyı engelle'),
+        el('button', { class: 'btn ghost', onclick: () => act({ act: 'dismiss', key: x.key }) }, 'Sorun yok, kapat')))) : [el('p', { class: 'body' }, 'Şikâyet yok 🎉')]));
+  }
+  load();
+})();
+</script>
+</body>
+</html>
